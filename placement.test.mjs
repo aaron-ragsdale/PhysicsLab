@@ -3,19 +3,13 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const s=fs.readFileSync('index.html','utf8');
 const part=(a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
-const allowPush=new Function(part('function allowPush','function updateProtection')+';return allowPush')();
-assert.equal(allowPush('grab','both',true),false);
-assert.equal(allowPush('grab','both',false),true);
-assert.equal(allowPush('grab','push',true),true);
-assert.equal(allowPush('grab','grab',false),false);
-assert.equal(allowPush('move','both',false),false);
-const src=part('const compositeHands','function selectedIds')+part('function validLandmark','function applySelection')+part('const trackStates=',"$('targetFPS').oninput")+part('const gestures=',"$('leaveFull').onclick")+part('function gestureTick',"Events.on(render,'afterRender'");
+const src=part('const compositeHands','function selectedIds')+part('function validLandmark','function applySelection')+part('const trackStates=',"$('targetFPS').oninput")+part('const gestures=',"$('leaveFull').onclick")+part('function closest','const gestures=')+part('const impactTimes=',"Events.on(engine,'beforeUpdate'")+part('function gestureTick',"Events.on(render,'afterRender'");
 for(const mode of ['move','grab'])for(const filter of ['direct','adaptive','kalman'])new Function('precision','assert','mode','filter',`
 const isPlay=m=>m==="move"||m==="grab",moveDrag=null;let time=100,active=true,paused=false,calibration=null,points=[],lastVideo=-1,lastDetect=0,raf=0,actualDelegate='CPU';
 const performance={now:()=>time},requestAnimationFrame=()=>0,clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),video={currentTime:0,readyState:4},status={};
 const cameraFit=()=>({w:1000,h:650}),selectedIds=()=>[33],mapCamera=p=>({x:p.x*1000,y:p.y*650}),tracker={detectForVideo:()=>({landmarks:[lm]})};
-const values={handFilter:filter,targetFPS:30,limit:1200,recover:100,vis:.55,smooth:.35,poseCommand:'grab',dwell:.4},$=id=>({value:values[id]});
-const world={},body={position:{x:300,y:325}},mc={},Composite={allBodies:()=>[body],add(){},remove(){}},Body={setAngularVelocity:(b,v)=>b.spin=v,setVelocity(b,v){b.v=v}},Query={point:()=>[body]},Constraint={create:v=>v};
+const values={handFilter:filter,targetFPS:30,limit:1200,recover:100,vis:.55,smooth:.35,power:1,dwell:.4},$=id=>({value:values[id]});
+const world={},body={mass:1,velocity:{x:0,y:0},angularVelocity:0,inertia:200,position:{x:300,y:325}},mc={},Composite={allBodies:()=>[body],add(){},remove(){}},Body={setAngularVelocity:(b,v)=>b.spin=v,setVelocity(b,v){b.v=v}},Query={point:()=>[body]},Constraint={create:v=>v};
 const lm=[];lm[15]={x:.9,y:.9};
 function stopPose(){throw Error('detect failed')}
 ${src}
@@ -25,7 +19,13 @@ function tick(x,missing=false){
  detect(time);updateVirtual();gestureTick();
 }
 for(let i=0;i<18;i++)tick(300);
-assert.ok(gestures.get(33)?.joint);
+assert.equal(gestures.size,mode==='grab'?1:0);
+pushToys({id:33,x:365,y:315,px:245,py:315,vx:10,vy:0});
+if(mode==='move'){
+ assert.ok(body.v.x>0);assert.ok(body.spin>0);
+ console.log(mode,filter,'push without pickup passed');return;
+}
+assert.equal(body.v,undefined);assert.ok(gestures.get(33)?.joint);
 for(let i=0;i<5;i++)tick(300+(i%2?4:-4));
 assert.ok(Math.abs(points[0].x-300)<4);
 tick(340);tick(380);assert.ok(points[0].x>340);const beforeLoss=points[0].x;

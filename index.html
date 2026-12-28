@@ -75,11 +75,11 @@ input[type=range]{min-height:26px}
 <div class="foot"><button id="clear">Clear all</button></div></aside></div>
 <div class="settings">
 <details><summary>Gravity &amp; bounce</summary><label>Gravity <output id="gv">1.0</output></label><input id="gravity" type="range" min="-1" max="2" step=".01" value="1"><div class="actions"><button id="earth">Earth</button><button id="moon">Moon</button><button id="zero">Zero</button></div><label>New object material</label><select id="material"><option value="rubber">Rubber</option><option value="wood">Wood</option><option value="steel">Steel</option><option value="ice">Ice</option></select><label>Bounciness <output id="bv">0.8</output></label><input id="bounce" type="range" min="0" max="1" step=".05" value=".8"><label>Friction <output id="fv">0.3</output></label><input id="friction" type="range" min="0" max="1" step=".05" value=".3"><label>Size <output id="sv">40</output></label><input id="size" type="range" min="20" max="80" value="40"><small>Material, size, friction and bounce apply to new objects.</small></details>
-<details><summary>Hand settings</summary><label for="cameraView">Camera display</label><select id="cameraView"><option value="corner" selected>Corner preview (default)</option><option value="background">Transparent background</option><option value="hidden">Hidden</option></select><div id="opacityControls" hidden><label for="cameraOpacity">Background opacity <output id="opacityOut">35%</output></label><input id="cameraOpacity" type="range" min="10" max="85" step="5" value="35"></div><small>Hiding the camera image does not turn off tracking.</small><label>Hand actions</label><select id="poseCommand"><option value="both">Grab and push</option><option value="push">Push only</option><option value="grab">Hold to grab only</option></select><label style="display:flex;gap:8px;align-items:center"><input style="width:auto" type="checkbox" id="protectGrab" checked> Prevent pushes in Grab &amp; Throw</label><small id="protectNote">Approach an object without knocking it away. Gravity and collisions still apply.</small><label>Grab &amp; Throw hold time <output id="dwellOut">0.8 s</output></label><input id="dwell" type="range" min=".4" max="2" step=".1" value=".8"><button id="dropHeld">Let go</button></details>
+<details><summary>Hand settings</summary><label for="cameraView">Camera display</label><select id="cameraView"><option value="corner" selected>Corner preview (default)</option><option value="background">Transparent background</option><option value="hidden">Hidden</option></select><div id="opacityControls" hidden><label for="cameraOpacity">Background opacity <output id="opacityOut">35%</output></label><input id="cameraOpacity" type="range" min="10" max="85" step="5" value="35"></div><small>Hiding the camera image does not turn off tracking.</small><small>Move bumps toys. Grab &amp; Throw lets you reach through toys without pushing them.</small><label>Grab &amp; Throw hold time <output id="dwellOut">0.8 s</output></label><input id="dwell" type="range" min=".4" max="2" step=".1" value=".8"><button id="dropHeld">Let go</button></details>
 <details><summary>Springs &amp; ropes</summary><label>Stiffness <output id="flexKOut">0.20</output></label><input id="flexK" type="range" min=".02" max=".9" step=".02" value=".20"><label>Damping <output id="flexDOut">0.08</output></label><input id="flexD" type="range" min="0" max=".4" step=".01" value=".08"><label>Rest length <output id="flexLOut">100%</output></label><input id="flexL" type="range" min="40" max="180" step="5" value="100"><label>Segments <output id="flexNOut">16</output></label><input id="flexN" type="range" min="6" max="30" step="2" value="16"><label><input type="checkbox" id="flexPin"> Pin first end of new object</label><small>Use Edit and click a flexible segment to select its whole object. Settings apply to the selected flexible object, or to new objects if none is selected. Segment count applies to new objects only.</small><div class="actions"><button id="flexPinToggle" disabled>Toggle selected pin</button><button id="flexDeselect">Deselect</button></div></details>
 <details><summary>Speed &amp; time</summary><label>Speed <output id="tv">1×</output></label><input id="speed" type="range" min=".1" max="1.5" step=".1" value="1"><button id="step">Step forward</button></details>
 <details><summary>Camera tuning</summary><label>Pose model</label><select id="poseModel"><option value="lite">Lite · faster</option><option value="full" selected>Full · balanced</option><option value="heavy">Heavy · more detailed</option></select><label>Inference delegate</label><select id="poseDelegate"><option value="GPU" selected>GPU (CPU fallback)</option><option value="CPU">CPU</option></select><small>Turn off camera before changing model or delegate.</small><label>Target inference rate <output id="targetOut">30 FPS</output></label><input id="targetFPS" type="range" min="10" max="60" step="5" value="30"><details style="margin:12px 0"><summary style="cursor:pointer;font-weight:600">Performance monitor</summary><div style="font-size:12px;line-height:1.8;margin-top:6px" id="perfStats" aria-live="off">Camera off</div><label style="font-weight:400;display:flex;gap:6px;align-items:center"><input type="checkbox" id="showRaw"> Show raw predictions</label><small>Red crosses = raw model output; colored circles = filtered interaction points. Raw points never collide.</small></details><label>Track hands</label><div id="poseParts" style="display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:12px"><label style="font-weight:400;margin:0;display:flex;align-items:center;gap:4px"><input type="checkbox" value="33" checked>Left hand</label><label style="font-weight:400;margin:0;display:flex;align-items:center;gap:4px"><input type="checkbox" value="34" checked>Right hand</label></div><div class="actions" style="margin-top:8px"><button id="handsPreset">Hands</button><button id="fullPreset">All</button><button id="nonePreset">None</button></div><small>Hands use the same three fingertips for every observation. Small shakes are ignored. Two visible fingertips can carry a held object briefly. If tracking stops, the hand pauses for up to 250 ms. The cursor stays the same size.</small><label>Visibility threshold <output id="visOut">0.55</output></label><input id="vis" type="range" min=".5" max=".95" step=".05" value=".55"><small>Hidden or low-confidence landmarks disappear and cannot interact with objects.</small><label>Motion strength <output id="powerOut">1.0</output></label><input id="power" type="range" min=".2" max="2" step=".1" value="1"><label for="handFilter">Hand placement</label><select id="handFilter"><option value="adaptive" selected>Adaptive smoothing (One Euro)</option><option value="kalman">Kalman</option><option value="direct">Direct with shake guard</option></select><small id="filterInfo" aria-live="polite"></small><label>One Euro responsiveness <output id="smoothOut">0.35</output></label><input id="smooth" type="range" min=".1" max=".85" step=".05" value=".35"><small>Lower values steady the cursor. Higher values follow movement faster. This slider affects adaptive hands and individual body landmarks.</small><label>Maximum tracking speed <output id="limitOut">1200 px/s</output></label><input id="limit" type="range" min="200" max="1600" step="50" value="1200"><label>Reacquisition cooldown <output id="recoverOut">100 ms</output></label><input id="recover" type="range" min="0" max="600" step="50" value="100"><small>Large isolated jumps are rejected. Landmarks must stabilize before they can interact again.</small></details>
-</div><p class="hint">Try this! Build a tower, switch gravity to the Moon, then toss a ball at it.</p><small id="engine">Loading physics…</small></main><script src="https://cdn.jsdelivr.net/npm/poly-decomp@0.3.0/build/decomp.min.js"></script><script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script><script>
+</div><p class="hint">Try this! Pick Block tower, choose Move and swipe across the top blocks.</p><small id="engine">Loading physics…</small></main><script src="https://cdn.jsdelivr.net/npm/poly-decomp@0.3.0/build/decomp.min.js"></script><script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script><script>
 (()=>{const $=id=>document.getElementById(id);if(!window.Matter){$('engine').textContent='Engine failed to load';$('hint').textContent='Check your internet connection and reload.';return}
 const {Engine,Render,Runner,Bodies,Body,Composite,Constraint,Mouse,MouseConstraint,Events,Query}=Matter;
 if(window.decomp)Matter.Common.setDecomp(window.decomp);const engine=Engine.create(),world=engine.world,W=1000,H=650,canvas=$('scene');
@@ -107,14 +107,12 @@ const pictures={
 function instructions(){
  const hand=active&&!calibration;
  const name=modes.find(([m])=>m===mode)?.[1];
- $('hint').textContent=mode==='move'?(hand?'Rest your hand on a toy. Move it, then hold still to place it.':'Drag a toy and let go to place it gently.'):
- mode==='grab'?(hand?'Hold to grab. Move and press Space or Throw to toss.':'Drag a toy and let go while moving to toss it!'):
+ $('hint').textContent=mode==='move'?(hand?'Sweep your hand through the toys to knock them over!':'Swipe through the toys to knock them over!'):
+ mode==='grab'?(hand?'Hold on a toy to pick it up. Hold still to place it or press Throw while moving.':'Drag a toy and let go while moving to toss it!'):
  mode==='edit'?'Pick a ramp or platform to move it. Tap a rope to change it.':
  mode==='erase'?'Tap a toy to remove it.':mode==='draw'?'Draw a shape on the playground.':'Tap the playground to add '+(mode==='elastic'?'an ':'a ')+name.toLowerCase()+'.';
- $('dropHeld').disabled=!hand||!isPlay(mode)||$('poseCommand').value==='push';
- if(hand&&isPlay(mode)&&$('poseCommand').value==='push')$('hint').textContent='Wave your hands to push the toys.';
- $('quickDrop').hidden=!hand||!isPlay(mode)||$('poseCommand').value==='push';
- $('dropHeld').textContent=$('quickDrop').textContent=mode==='move'?'Place':'Throw';
+ $('quickDrop').hidden=$('dropHeld').disabled=!hand||mode!=='grab';
+ $('dropHeld').textContent=$('quickDrop').textContent='Throw';
 }
 function select(m){
  endMove();releaseAll(false);
@@ -122,10 +120,9 @@ function select(m){
  mouse.button=-1;
  mode=m;
  if(isPlay(m)){
-   if($('poseCommand').value==='push')$('poseCommand').value='both';
    try{localStorage.setItem('physics.playMode',m)}catch{}
  }
- updateProtection();$('drawControls').hidden=m!=='draw';editDrag=null;if(m!=='edit')edited=null;
+ $('drawControls').hidden=m!=='draw';editDrag=null;if(m!=='edit')edited=null;
  if(m!=='edit'&&selectedFlex){selectedFlex=null;refreshFlex()}
  refreshEditor();
  for(const b of [...$('choices').children,...$('tools').children]){
@@ -133,7 +130,7 @@ function select(m){
    b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));
  }
  mc.collisionFilter.mask=m==='grab'?0xffffffff:0;
- canvas.style.cursor=isPlay(m)?'grab':'crosshair';
+ canvas.style.cursor=m==='grab'?'grab':m==='move'?'pointer':'crosshair';
  instructions();
 }
 for(const b of $('choices').children)b.onclick=()=>select(b.dataset.mode);
@@ -142,38 +139,27 @@ for(const [m,t] of [...modes.slice(2),modes[1]]){
  b.innerHTML='<svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#203258" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+pictures[m]+'</svg>'+(m==='edit'?'Edit':m==='elastic'?'Elastic':m==='draw'?'Draw':t);
  b.dataset.mode=m;b.onclick=()=>select(m);$('tools').append(b);
 }
-function placeDrag(){
- if(!moveDrag)return;
- const {body,x,y}=moveDrag;
- Body.setPosition(body,{x,y});
- Body.setVelocity(body,{x:0,y:0});Body.setAngularVelocity(body,0);
-}
 function endMove(e){
  if(!moveDrag||(e&&moveDrag.id!==e.pointerId))return;
  if(e?.type==='pointerup')movePointer(e);
- placeDrag();moveDrag=null;canvas.style.cursor='grab';
+ moveDrag=null;
 }
 function movePointer(e){
- if(!moveDrag||moveDrag.id!==e.pointerId)return;
- const p=worldPoint(e),d=moveDrag;
- d.x=Math.min(W-d.right,Math.max(d.left,p.x+d.dx));
- d.y=Math.min(H-20-d.bottom,Math.max(d.top,p.y+d.dy));
- placeDrag();
+ if(!moveDrag||moveDrag.id!==e.pointerId||mode!=='move')return;
+ const p=worldPoint(e),d=moveDrag,dt=Math.max(8,e.timeStamp-d.t);
+ const gain=1000/(60*dt);
+ if(!paused&&!calibration)pushToys({id:'pointer',x:p.x,y:p.y,px:d.x,py:d.y,
+   vx:clamp((p.x-d.x)*gain,-24,24),vy:clamp((p.y-d.y)*gain,-24,24)});
+ Object.assign(d,p,{t:e.timeStamp});
 }
 canvas.addEventListener('pointerdown',e=>{
- if(mode!=='move'||moveDrag||e.button!==0||calibration)return;
- const p=worldPoint(e);
- const body=Query.point(Composite.allBodies(world),p).reverse().find(b=>!b.isStatic);
- if(!body)return;
- for(const [id,g] of gestures)if(g.body===body)releaseHand(id,false);
- const {x,y}=body.position,{min,max}=body.bounds;
- moveDrag={id:e.pointerId,body,x,y,dx:x-p.x,dy:y-p.y,left:x-min.x,right:max.x-x,top:y-min.y,bottom:max.y-y};
- canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing';placeDrag();
+ if(mode!=='move'||moveDrag||e.button!==0||calibration||paused)return;
+ moveDrag={id:e.pointerId,...worldPoint(e),t:e.timeStamp};
+ canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener('pointermove',movePointer);
 for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,endMove);
 window.addEventListener('blur',()=>endMove());
-Events.on(engine,'afterUpdate',placeDrag);
 mouse=Mouse.create(canvas);mc=MouseConstraint.create(engine,{mouse,constraint:{stiffness:.18,render:{visible:false}}});Composite.add(world,mc);render.mouse=mouse;mc.collisionFilter.mask=0;
 function stat(x,y,w,h,a=0,color='#536b89'){const b=Bodies.rectangle(x,y,w,h,{isStatic:true,angle:a,render:{fillStyle:color,strokeStyle:'#344a65',lineWidth:1}});b.plugin.editLength=w;b.label=Math.abs(a)>.01?'ramp':'platform';return b}
 function opts(){const [density,,,color]=materials[$('material').value];return {density,restitution:+$('bounce').value,friction:+$('friction').value,render:{fillStyle:color,strokeStyle:'#334155',lineWidth:1.5}}}
@@ -360,43 +346,38 @@ function releaseHand(id,throwIt=false){throwIt=throwIt&&mode==='grab';const g=ge
 function releaseAll(throwIt=false){for(const id of [...gestures.keys()])releaseHand(id,throwIt)}
 $('leaveFull').onclick=()=>$('fullScene').click();
 $('quickDrop').onclick=$('dropHeld').onclick=()=>releaseAll(mode==='grab');
-function allowPush(tool,command,protect){
- return command==='push'||(tool!=='move'&&command==='both'&&!(tool==='grab'&&protect));
-}
-function updateProtection(){
- const c=$('poseCommand').value,box=$('protectGrab');
- box.disabled=c!=='both'||mode==='move';
- $('protectNote').textContent=c==='push'?'Push only is active. Select Grab and push to enable protection.':
- mode==='move'?'Move keeps toys safe from bumps.':c==='grab'?'Pushes are disabled for every tool.':
- box.checked?'In Grab & Throw, approaching hands cannot knock objects away. Gravity and collisions still apply.':'Hands can push objects before grabbing.';
-}
-try{$('protectGrab').checked=localStorage.getItem('physics.protectGrab')!=='off'}catch{}
-$('protectGrab').onchange=()=>{
- try{localStorage.setItem('physics.protectGrab',$('protectGrab').checked?'on':'off')}catch{}
- updateProtection();
-};
-$('poseCommand').onchange=()=>{releaseAll();updateProtection();instructions()};
-updateProtection();
 $('dwell').oninput=()=>{$('dwellOut').textContent=(+$('dwell').value).toFixed(1)+' s';for(const g of gestures.values())g.start=null;};
-window.addEventListener('keydown',e=>{if(!active||!isPlay(mode)||e.code!=='Space'||/INPUT|SELECT|BUTTON|TEXTAREA/.test(document.activeElement?.tagName||''))return;e.preventDefault();releaseAll(true)});
+window.addEventListener('keydown',e=>{if(!active||mode!=='grab'||e.code!=='Space'||/INPUT|SELECT|BUTTON|TEXTAREA/.test(document.activeElement?.tagName||''))return;e.preventDefault();releaseAll(true)});
 for(const id of ['reset','clear','preset','pause'])$(id).addEventListener(id==='preset'?'change':'click',()=>releaseAll());
-function gestureTick(){const now=performance.now(),bodies=Composite.allBodies(world),duration=mode==='move'?350:+$('dwell').value*1000;
+function gestureTick(){const now=performance.now(),bodies=Composite.allBodies(world),duration=+$('dwell').value*1000;
 const visible=points.filter(p=>handIds.includes(p.id)&&!handReplaced(p.id)&&now-p.t<=(compositeHands[p.id]?precision.placementProfile.holdMs:TRACK_STALE));
-for(const [id,g] of gestures){if(!isPlay(mode)||!active||paused||$('poseCommand').value==='push'||!visible.some(p=>p.id===id)||!bodies.includes(g.body)||mc.body===g.body)releaseHand(id,false);}
-if(!isPlay(mode)||!active||calibration||paused||$('poseCommand').value==='push')return;
+for(const [id,g] of gestures){if(mode!=='grab'||!active||paused||!visible.some(p=>p.id===id)||!bodies.includes(g.body)||mc.body===g.body)releaseHand(id,false);}
+if(mode!=='grab'||!active||calibration||paused)return;
 for(const p of visible){let g=gestures.get(p.id);if(p.unstable||trackStates.get(p.id)?.missing){if(g?.joint&&p.partial){g.joint.pointA.x=p.x+g.offset.x;g.joint.pointA.y=p.y+g.offset.y;}
-continue;}if(!g&&[...gestures.keys()].some(id=>side(id)===side(p.id)))continue;if(g?.joint){g.joint.pointA.x=p.x+g.offset.x;g.joint.pointA.y=p.y+g.offset.y;if(Math.hypot(p.x-g.origin.x,p.y-g.origin.y)>(mode==='move'?9:40))g.armed=true;
+continue;}if(!g&&[...gestures.keys()].some(id=>side(id)===side(p.id)))continue;if(g?.joint){g.joint.pointA.x=p.x+g.offset.x;g.joint.pointA.y=p.y+g.offset.y;if(Math.hypot(p.x-g.origin.x,p.y-g.origin.y)>(40))g.armed=true;
 if(g.armed){if(!g.still||Math.hypot(p.x-g.still.x,p.y-g.still.y)>15||Math.hypot(p.vx,p.vy)>1.5){g.still={x:p.x,y:p.y};g.start=now;}else if(g.start==null)g.start=now;else if(now-g.start>=duration){releaseHand(p.id,false);continue}}continue;}
 if((cooldowns.get(p.id)||0)>now)continue;
-const target=bodies.filter(b=>!b.isStatic&&b!==moveDrag?.body&&b!==mc.body&&!([...gestures.values()].some(h=>h.body===b&&h!==g))&&Query.point([b],p).length).sort((a,b)=>Math.hypot(a.position.x-p.x,a.position.y-p.y)-Math.hypot(b.position.x-p.x,b.position.y-p.y))[0];
+const target=bodies.filter(b=>!b.isStatic&&b!==mc.body&&!([...gestures.values()].some(h=>h.body===b&&h!==g))&&Query.point([b],p).length).sort((a,b)=>Math.hypot(a.position.x-p.x,a.position.y-p.y)-Math.hypot(b.position.x-p.x,b.position.y-p.y))[0];
 if(!target||Math.hypot(p.vx,p.vy)>2.5){if(g)gestures.delete(p.id);continue}
 if(!g||g.body!==target||Math.hypot(p.x-g.origin.x,p.y-g.origin.y)>20){g={body:target,origin:{x:p.x,y:p.y},start:now};gestures.set(p.id,g);continue}
 if(g.start==null)g.start=now;
-if(now-g.start>=duration){g.offset={x:target.position.x-p.x,y:target.position.y-p.y};g.joint=Constraint.create({pointA:{x:target.position.x,y:target.position.y},bodyB:target,length:0,stiffness:mode==='move' ? .85 : .35,damping:mode==='move' ? .4 : .18,render:{visible:false}});Composite.add(world,g.joint);g.origin={x:p.x,y:p.y};g.armed=false;g.start=null;}
+if(now-g.start>=duration){g.offset={x:target.position.x-p.x,y:target.position.y-p.y};g.joint=Constraint.create({pointA:{x:target.position.x,y:target.position.y},bodyB:target,length:0,stiffness: .35,damping: .18,render:{visible:false}});Composite.add(world,g.joint);g.origin={x:p.x,y:p.y};g.armed=false;g.start=null;}
 }}
-Events.on(render,'afterRender',()=>{gestureTick();if(!active)return;const ctx=render.context,now=performance.now(),duration=mode==='move'?350:+$('dwell').value*1000;ctx.save();for(const [id,g] of gestures){const p=points.find(q=>q.id===id);if(!p||now-p.t>(compositeHands[id]?precision.placementProfile.holdMs:TRACK_STALE))continue;const held=!!g.joint,progress=g.start==null?0:clamp(((g.pausedAt??now)-g.start)/duration,0,1);ctx.beginPath();ctx.arc(p.x,p.y,32,0,Math.PI*2);ctx.strokeStyle='#ffffffcc';ctx.lineWidth=7;ctx.stroke();ctx.beginPath();ctx.arc(p.x,p.y,32,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-progress));ctx.strokeStyle=held?'#16a34a':'#f59e0b';ctx.lineWidth=5;ctx.stroke();ctx.fillStyle=held?'#166534':'#92400e';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText(p.unstable?(p.partial?'TWO TIPS':'TRACKING PAUSED'):held?(g.armed?'HOLD STILL TO PLACE':'MOVE TO CARRY'):'HOLD HERE',p.x,p.y-42);}ctx.restore()});
+Events.on(render,'afterRender',()=>{gestureTick();if(!active)return;const ctx=render.context,now=performance.now(),duration=+$('dwell').value*1000;ctx.save();for(const [id,g] of gestures){const p=points.find(q=>q.id===id);if(!p||now-p.t>(compositeHands[id]?precision.placementProfile.holdMs:TRACK_STALE))continue;const held=!!g.joint,progress=g.start==null?0:clamp(((g.pausedAt??now)-g.start)/duration,0,1);ctx.beginPath();ctx.arc(p.x,p.y,32,0,Math.PI*2);ctx.strokeStyle='#ffffffcc';ctx.lineWidth=7;ctx.stroke();ctx.beginPath();ctx.arc(p.x,p.y,32,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-progress));ctx.strokeStyle=held?'#16a34a':'#f59e0b';ctx.lineWidth=5;ctx.stroke();ctx.fillStyle=held?'#166534':'#92400e';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText(p.unstable?(p.partial?'TWO TIPS':'TRACKING PAUSED'):held?(g.armed?'HOLD STILL TO PLACE':'MOVE TO CARRY'):'HOLD HERE',p.x,p.y-42);}ctx.restore()});
 const impactTimes=new WeakMap();
-Events.on(engine,'beforeUpdate',()=>{if(!active||calibration||paused)return;updateVirtual();for(const p of points){if(p.used||p.unstable||performance.now()-p.t>TRACK_STALE)continue;p.used=true;if(!isPlay(mode)||!allowPush(mode,$('poseCommand').value,$('protectGrab').checked)||gestures.has(p.id)||handReplaced(p.id))continue;const speed=Math.hypot(p.vx,p.vy);if(speed<.4)continue;for(const b of Composite.allBodies(world)){if(b.isStatic||b===moveDrag?.body||[...gestures.values()].some(g=>g.body===b&&g.joint))continue;const near=closest(b.position,{x:p.px,y:p.py},p);const radius=22;const candidates=[near,{x:p.x,y:p.y},{x:p.x+radius,y:p.y},{x:p.x-radius,y:p.y},{x:p.x,y:p.y+radius},{x:p.x,y:p.y-radius}];if(!candidates.some(q=>Query.point([b],q).length)&&!(near.x>=b.bounds.min.x-radius&&near.x<=b.bounds.max.x+radius&&near.y>=b.bounds.min.y-radius&&near.y<=b.bounds.max.y+radius))continue;const stamp=performance.now();let hits=impactTimes.get(b);if(!hits){hits=new Map();impactTimes.set(b,hits)}if(stamp-(hits.get(p.id)??-Infinity)<100)continue;hits.set(p.id,stamp);const strength=+$('power').value;const scale=clamp(.9/Math.sqrt(Math.max(.2,b.mass)),.12,1.4)*strength;Body.setVelocity(b,{x:clamp(b.velocity.x+p.vx*scale,-24,24),y:clamp(b.velocity.y+p.vy*scale,-24,24)});const rx=near.x-b.position.x,ry=near.y-b.position.y;Body.setAngularVelocity(b,clamp(b.angularVelocity+(rx*p.vy-ry*p.vx)*scale/Math.max(300,b.inertia/b.mass)*.08,-.4,.4));}}});
+function pushToys(p){
+ if(mode!=='move'||paused||calibration)return;
+ const speed=Math.hypot(p.vx,p.vy);if(speed<.4)return;for(const b of Composite.allBodies(world)){if(b.isStatic||[...gestures.values()].some(g=>g.body===b&&g.joint))continue;const near=closest(b.position,{x:p.px,y:p.py},p);const radius=22;const candidates=[near,{x:p.x,y:p.y},{x:p.x+radius,y:p.y},{x:p.x-radius,y:p.y},{x:p.x,y:p.y+radius},{x:p.x,y:p.y-radius}];if(!candidates.some(q=>Query.point([b],q).length)&&!(near.x>=b.bounds.min.x-radius&&near.x<=b.bounds.max.x+radius&&near.y>=b.bounds.min.y-radius&&near.y<=b.bounds.max.y+radius))continue;const stamp=performance.now();let hits=impactTimes.get(b);if(!hits){hits=new Map();impactTimes.set(b,hits)}if(stamp-(hits.get(p.id)??-Infinity)<100)continue;hits.set(p.id,stamp);const strength=+$('power').value;const scale=clamp(.9/Math.sqrt(Math.max(.2,b.mass)),.12,1.4)*strength;Body.setVelocity(b,{x:clamp(b.velocity.x+p.vx*scale,-24,24),y:clamp(b.velocity.y+p.vy*scale,-24,24)});const rx=near.x-b.position.x,ry=near.y-b.position.y;Body.setAngularVelocity(b,clamp(b.angularVelocity+(rx*p.vy-ry*p.vx)*scale/Math.max(300,b.inertia/b.mass)*.08,-.4,.4));}}
+Events.on(engine,'beforeUpdate',()=>{
+ if(!active||calibration||paused)return;
+ updateVirtual();
+ if(mode!=='move')return;
+ for(const p of points){
+   if(p.used||p.unstable||performance.now()-p.t>TRACK_STALE||handReplaced(p.id))continue;
+   p.used=true;
+   pushToys(p);
+ }
+});
 Events.on(render,'afterRender',()=>{if(!active)return;const ctx=render.context;ctx.save();for(const p of points){if(performance.now()-p.t>(compositeHands[p.id]?precision.placementProfile.holdMs:TRACK_STALE))continue;ctx.beginPath();ctx.arc(p.x,p.y,22,0,Math.PI*2);ctx.setLineDash(p.unstable?[4,3]:[]);ctx.fillStyle=[11,13,15,19,23,25,27,31,33].includes(p.id)?'#2563eb55':'#ec489955';ctx.fill();ctx.strokeStyle=[11,13,15,19,23,25,27,31,33].includes(p.id)?'#2563eb':'#ec4899';ctx.lineWidth=3;ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#182438';ctx.font='12px system-ui';ctx.fillText(landmarkNames[p.id]||'Point',p.x+26,p.y+4)}ctx.restore()});
 for(const [id,out] of [['power','powerOut'],['smooth','smoothOut']])$(id).oninput=()=>$(out).textContent=$(id).value;
 $('limit').oninput=()=>{$('limitOut').textContent=$('limit').value+' px/s'};$('recover').oninput=()=>{$('recoverOut').textContent=$('recover').value+' ms'};

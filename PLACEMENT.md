@@ -4,10 +4,10 @@ Choose a mode above the playground. The browser remembers the last choice. Pick 
 
 | Mode | Finger or mouse | Camera |
 | --- | --- | --- |
-| Move (default) | Drag and let go. The toy starts at rest and gravity still applies. | Rest a hand on a toy for 350 ms. Move it, then hold still to place it or tap Place. |
-| Grab & Throw | Drag and release while moving to toss the toy. | Hold to grab, then press Space or tap Throw while moving. Holding still places the toy gently. |
+| Move (default) | Swipe through a toy to push or topple it. | Sweep a hand through the toys. Holding still never picks them up. |
+| Grab & Throw | Drag and release while moving to toss the toy. | Approach without pushing. Hold to grab, then press Space or tap Throw while moving. Holding still places the toy gently. |
 
-Move prevents approach pushes under the standard hand controls. Grab & Throw respects the saved push protection option in Hand settings. Push only is a separate override. Picking either mode again turns off that override. Fixed ramps and platforms use Edit.
+The selected mode controls contact directly. Previous push settings have no effect. Gravity and object collisions continue in both modes. Fixed ramps and platforms use Edit.
 
 Run `node play-modes.test.mjs` and `node placement.test.mjs` to check simulated pointer and hand controls. Test real physics, camera tracking and touch behavior on the deployed site.
 
